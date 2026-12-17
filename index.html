@@ -472,15 +472,20 @@ function screenAction(x) {
 }
 
 /* ========= Bolle di dialogo ========= */
-function drawSay(s, ax, ay, col = C.paper) {
+function drawSay(s, ax, ay, col = C.paper, avoid = null) {
   const lines = wrap(s, 30), w = Math.min(W - 12, Math.max(...lines.map(l => textW(l))) + 10), h = lines.length * 10 + 5;
   let x = Math.round(ax - w / 2); x = clamp(x, 6, W - w - 6);
-  const y = Math.max(24, Math.round(ay - h - 6));
+  let y = Math.max(24, Math.round(ay - h - 6));
+  // se la bolla copre una zona da lasciare libera (es. la barra del tiro), spostala a destra o sopra
+  if (avoid && x < avoid.x + avoid.w && x + w > avoid.x && y < avoid.y + avoid.h && y + h + 3 > avoid.y) {
+    if (avoid.x + avoid.w + 4 + w <= W - 6) x = Math.max(x, avoid.x + avoid.w + 4);
+    else y = Math.max(24, avoid.y - h - 6);
+  }
   r(ctx, C.ink, x, y, w, h); r(ctx, col, x + 1, y + 1, w - 2, h - 2);
   r(ctx, C.ink, clamp(Math.round(ax) - 1, x + 3, x + w - 6), y + h, 3, 3);
   lines.forEach((l, i) => text(l, x + 5, y + 4 + i * 10, C.ink));
 }
-function drawBubble() { if (!bubble) return; const a = bubble.who(); drawSay(bubble.s, a.x, a.y); }
+function drawBubble(avoid) { if (!bubble) return; const a = bubble.who(); drawSay(bubble.s, a.x, a.y, C.paper, avoid); }
 function stepCommon(dt) {
   if (bubble && (bubble.t -= dt) <= 0) bubble = null;
   floats.forEach(f => { f.t -= dt; f.y -= 22 * dt; }); floats = floats.filter(f => f.t > 0);
@@ -700,7 +705,7 @@ const CAMP = {
     if (K.shots === 0 && Math.floor(now / 400) % 2) textS('TOCCA!', bx - 6, by - 14, C.yellow);
     parts.forEach(q => r(ctx, q.col, q.x | 0, q.y | 0, 2, 2));
     floats.forEach(fl => textS(fl.s, fl.x, fl.y, fl.col));
-    drawBubble();
+    drawBubble({ x: bx - 6, y: by - 16, w: 22, h: bh + 20 });
     // tabellone
     const sb = 'MARVIN ' + K.me + '  -  ' + K.opp + ' DIFENSORI', sw2 = textW(sb) + 16;
     r(ctx, C.ink, (W - sw2) / 2 | 0, 4, sw2, 15); text(sb, (W - textW(sb)) / 2, 8, C.yellow);
@@ -1481,7 +1486,7 @@ const JUMP = { '#campetto': 0, '#podere': 1, '#provolone': 2, '#pista': 3, '#bos
 if (JUMP !== undefined) startLevel(JUMP);
 if (location.hash === '#finale') startFinal();
 window.claude?.hot?.snapshot?.(() => ({ cur }));
-window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k) };
+window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k), say };
 requestAnimationFrame(frame);
 }
 </script>
