@@ -1197,23 +1197,68 @@ const LUI_HEAD = [
   '...x.xx.xx.x....', '..xxxxxxxxxxx...', '.xxxXxxxxXxxxx..', '.xxxxxxxxxxxxx..', '..xxxSSSSSSxxx..', '..xxSSSSSSSSS...', '..xSSDDSSSDDS...',
   '..SSSWKSSSWKS...', '..SSSSSSsSSSS...', '..bSbbbbbbbbS...', '..bbbbMMMbbbb...', '...bbbggggbb....', '....bbggggb.....',
 ];
+const GIRL_HEAD = ['................', '...hhhhhhh......', '..hHHHHHHHh.....', '.HHHHHHHHHHH....', '.HHSSSSSSSHH....', '.HSSSSSSSSSH....', '.HSWESSSWESH....', '.HSSSSsSSSSH....', '.HSSSSSSSSSH....', '.HHSSmmmSSHH....', '.HH.SSSSS.HH....', '.HH.......HH....'];
+const BANGS_HEAD = ['................', '...hhhhhhh......', '..hHHHHHHHh.....', '.HHHHHHHHHHH....', '.HHHHHHHHHHH....', '.HSSSSSSSSSH....', '.HSWESSSWESH....', '.HSSSSsSSSSH....', '.HSSSSSSSSSH....', '.HHSWWWWWSHH....', '.HH.SSSSS.HH....', '.HH.......HH....'];
+const longHair = (g, col) => { r(g, col, 1, 12, 2, 5); r(g, col, 11, 12, 2, 5); };
 const CREW_DEF = [
-  { name: '', head: LUI_HEAD, pal: { x:'#1e1a1c', X:'#3a3236', S:SKIN, s:SKIN_D, D:'#1e1a1c', W:'#fff', K:'#20140e', b:'#2a2422', g:'#a8a4a0', M:'#c8626a' },
+  { name: 'BOLDO', head: LUI_HEAD, pal: { x:'#1e1a1c', X:'#3a3236', S:SKIN, s:SKIN_D, D:'#1e1a1c', W:'#fff', K:'#20140e', b:'#2a2422', g:'#a8a4a0', M:'#c8626a' },
     shirt: '#23262e', hi: '#3a3f4c', pants: '#2f3a54', shoe: '#d9d4c8',
     extra: (g, up) => { r(g, '#14141a', 12, 17, 2, 1); if (!up) r(g, '#f0641e', 14, 15, 2, 4); } },
-  { name: '', head: ['................', '................', '....SSSSSS......', '...SSSSSSSS.....', '..SSSSSSSSSS....', '..SSSSSSSSSS....', '..SHHSSSHHSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+  { name: 'SCANNA', head: ['................', '................', '....SSSSSS......', '...SSSSSSSS.....', '..SSSSSSSSSS....', '..SSSSSSSSSS....', '..SHHSSSHHSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
     pal: { S:'#f6c6a8', s:'#d9a080', H:'#b08a68', W:'#fff', E:'#5a8ac0', B:'#b08a68', m:'#c0605a' }, skin: '#f6c6a8',
     shirt: '#f2f2ee', hi: '#d8d8d2', pants: '#3b4d72', shoe: '#e9e4da',
     extra: g => { r(g, '#4a7ac8', 7, 16, 2, 1); r(g, C.gold, 9, 17, 2, 1); r(g, '#4a7ac8', 6, 18, 1, 1); } },
-  { name: '', head: ['...h.hh.h.......', '..hHHHHHHHh.....', '..HHHHHHHHHH....', '..HHSSSSSSHH....', '..SSSSSSSSSS....', '..GGGGSGGGGS....', '..GGGGGGGGGS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+  { name: 'ALLE', head: ['...h.hh.h.......', '..hHHHHHHHh.....', '..HHHHHHHHHH....', '..HHSSSSSSHH....', '..SSSSSSSSSS....', '..GGGGSGGGGS....', '..GGGGGGGGGS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
     pal: { h:'#8a5a32', H:'#6b4426', S:SKIN, s:SKIN_D, G:'#141418', B:'#5a3a22', m:'#fff' },
     shirt: '#1e1e24', hi: '#2e2e36', pants: '#8a8f94', shoe: '#2a2a2a',
     extra: (g, up) => { r(g, '#c0283a', 6, 14, 5, 1); r(g, '#2a3f8a', 7, 15, 3, 1); if (!up) { r(g, '#c0283a', 3, 16, 2, 1); r(g, '#c0283a', 12, 16, 2, 1); } } },
-  { name: '', head: ['................', '...hHHHHHh......', '..HHHHHHHHH.....', '..HHSSSSSSH.....', '..SSSSSSSSSS....', '..SGGSSSGGSS....', '..GWEGSGWEGS....', '..SGGSSSGGSS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+  { name: 'SAMMA', head: ['................', '...hHHHHHh......', '..HHHHHHHHH.....', '..HHSSSSSSH.....', '..SSSSSSSSSS....', '..SGGSSSGGSS....', '..GWEGSGWEGS....', '..SGGSSSGGSS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
     pal: { h:'#3a2a1e', H:'#2a1c14', S:SKIN, s:SKIN_D, G:'#141418', W:'#fff', E:'#3a2414', B:'#3a2418', m:'#a8483e' },
     shirt: '#1c1c22', hi: '#2c2c34', pants: '#22222a', shoe: '#1a1a1a',
     extra: (g, up) => { r(g, '#d8443a', 7, 14, 3, 6); r(g, '#c0283a', 6, 14, 1, 7); r(g, '#2a3f8a', 10, 14, 1, 7); r(g, '#c0283a', 10, 19, 1, 3); r(g, '#f2f2ee', 10, 20, 1, 1); } },
+  { name: 'ZOGLIO', head: ['....h.hh........', '...hHHHHHh......', '..HHHHHHHHH.....', '..HHSSSSSSHH....', '..HSSSSSSSSS....', '..SDDSSSDDSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBmWWWWmBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+    pal: { h:'#3a2a1e', H:'#2a1c14', S:SKIN, s:SKIN_D, D:'#2a1c14', W:'#fff', E:'#3a2414', B:'#2a1c14', m:'#a8483e' },
+    shirt: '#8a2a34', hi: '#a8404a', pants: '#3b4d72', shoe: '#e9e4da',
+    extra: g => { r(g, '#f2e8d8', 6, 16, 2, 2); r(g, '#f2e8d8', 9, 16, 2, 1); } },
+  { name: 'SARA', head: GIRL_HEAD, pal: { h:'#5a3a26', H:'#4a3020', S:'#f2c4a4', s:'#d9a080', W:'#fff', E:'#3a2414', m:'#c0605a' }, skin: '#f2c4a4',
+    shirt: '#1a1a1e', hi: '#2a2a30', pants: '#3b4d72', shoe: '#2a2a2a',
+    extra: g => { longHair(g, '#4a3020'); r(g, C.gold, 12, 9, 1, 1); } },
+  { name: 'GIOPD', head: ['................', '....hhhhh.......', '..hHHHHHHHh.....', '..HHHHHHHHHH....', '..HSSSSSSSSH....', '..SDDSSSDDSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBSWWWWSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+    pal: { h:'#2a1c14', H:'#1c1410', S:'#e6b08a', s:'#c89070', D:'#1c1410', W:'#fff', E:'#2a1c12', B:'#5a4436' }, skin: '#e6b08a',
+    shirt: '#c8d8ec', hi: '#e4eef8', pants: '#3b4d72', shoe: '#5a3a22',
+    extra: g => { r(g, '#8a9aae', 6, 14, 1, 1); r(g, '#8a9aae', 10, 14, 1, 1); r(g, '#8a9aae', 8, 16, 1, 1); r(g, '#8a9aae', 8, 18, 1, 1); } },
+  { name: 'ENZO', head: ['..h.hh.hh.......', '.hHHHHHHHHh.....', '.HHHHHHHHHHH....', '.HHHSSSSSSHH....', '.HHSSSSSSSSH....', '.HHGGGSGGGSH....', '.HSGGGSGGGSH....', '.HSSSSSsSSSS....', '..BSSSSSSSSB....', '..BBBBBBBBBB....', '..BBSmmmmSBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+    pal: { h:'#7a5230', H:'#5a3a22', S:SKIN, s:SKIN_D, G:'#141418', B:'#5a3a22', m:'#a8483e' },
+    shirt: '#d8302e', hi: '#f04a40', pants: '#18181c', shoe: '#2a2a2a',
+    extra: g => { r(g, '#9a9a9a', 7, 14, 3, 6); r(g, '#c8b860', 7, 16, 3, 1); } },
+  { name: 'LU', head: BANGS_HEAD, pal: { h:'#4a2c1e', H:'#3a2218', S:'#f2c4a4', s:'#d9a080', W:'#fff', E:'#3a2414' }, skin: '#f2c4a4',
+    shirt: '#f2f2ee', hi: '#d8d8d2', pants: '#4a6a9a', shoe: '#1a1a1a',
+    extra: g => { longHair(g, '#3a2218'); r(g, '#2a3f8a', 7, 14, 3, 1); r(g, '#c0283a', 9, 16, 1, 2); r(g, '#2a3f8a', 3, 15, 2, 1); r(g, '#2a3f8a', 12, 15, 2, 1); } },
+  { name: 'LIBRA', head: ['..h.hhh.hh......', '.hHhHHHHHHh.....', '.HHHHHHHHHHH....', '..HHHHHHHHHH....', '..HHSSSSSSHH....', '..SDDSSSDDSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBBmmmmBBB....', '..BBBBBBBBBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+    pal: { h:'#6b4426', H:'#4a2e1c', S:SKIN, s:SKIN_D, D:'#3a2418', W:'#fff', E:'#5a8ac0', B:'#3a2418', m:'#a8483e' },
+    shirt: '#f2f2ee', hi: '#ffffff', pants: '#7a7a80', shoe: '#2a2a2a',
+    extra: g => { r(g, '#9a9a9a', 5, 17, 7, 2); } },
+  { name: 'ALE', head: ['..h.hh.hh.h.....', '.hHhHHhHHhHh....', 'hHHHHHHHHHHHh...', 'HHHHHHHHHHHHH...', 'HHHSSSSSSSHHH...', 'HHSSSSSSSSSHH...', 'HHSWESSSWESHH...', 'HHSSSSsSSSSHH...', 'HHSSSSSSSSSHH...', 'HHHSWWWWWSHHH...', '.HHHSSSSSHHH....', '..HH.....HH.....'],
+    pal: { h:'#a0582a', H:'#3a2016', S:'#f0c0a0', s:'#d09a7a', W:'#fff', E:'#3a2414' }, skin: '#f0c0a0',
+    shirt: '#6a5048', hi: '#8a6a5e', pants: '#2a2a30', shoe: '#2a2a2a',
+    extra: (g, up) => { if (!up) { r(g, '#f0c0a0', 3, 14, 2, 2); r(g, '#f0c0a0', 12, 14, 2, 2); } r(g, '#141414', 5, 14, 1, 1); longHair(g, '#3a2016'); } },
+  { name: 'CRIM', head: ['................', '...hhhhhhh......', '..hHHHHHHHHh....', '..HHHHHHHHHH....', '..HSSSSSSSSH....', '..SDDSSSDDSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBBmmmmBBB....', '..BBBBBBBBBB....', '...BBBBBBBB.....', '....BBBBBB......'],
+    pal: { h:'#2a1c14', H:'#1c1410', S:'#e6a882', s:'#c88a68', D:'#1c1410', W:'#fff', E:'#2a1c12', B:'#2a1c14', m:'#a8483e' }, skin: '#e6a882',
+    shirt: '#4a5a74', hi: '#5e6e88', pants: '#3b4d72', shoe: '#e9e4da',
+    extra: g => { r(g, '#141418', 7, 15, 3, 1); } },
+  { name: 'BIANCA', head: ['................', '...hhhhhhh......', '..hHHHHHHHh.....', '.HHHHSSSSHHH....', '.HHSSSSSSSHH....', '.HSSSSSSSSSH....', '.HSWESSSWESH....', '.HSSSSsSSSSH....', '.HSSSSSSSSSH....', '.HHSWWWWWSHH....', '.HH.SSSSS.HH....', '.HH.......HH....'],
+    pal: { h:'#f0d28a', H:'#d8b468', S:'#f6c6a8', s:'#d9a080', W:'#fff', E:'#4a6a3a' }, skin: '#f6c6a8',
+    shirt: '#f4f0ea', hi: '#e0dad0', pants: '#4a6a9a', shoe: '#e9e4da',
+    extra: g => { longHair(g, '#d8b468'); r(g, '#e8344e', 6, 16, 1, 1); r(g, '#4a7ac8', 9, 15, 1, 1); r(g, '#6cc45a', 8, 18, 1, 1); r(g, '#f2c14e', 10, 17, 1, 1); } },
+  { name: 'RENNA', head: ['................', '....SSSSSS......', '...SSSSSSSS.....', '..hSSSSSSSSh....', '..HSSSSSSSSH....', '..HSSSSSSSSH....', '..SDDSSSDDSS....', '..SWESSSWESS....', '..SSSSSsSSSS....', '..BSSSSSSSSB....', '..BBgBBBBgBB....', '..BBBBBBBBBB....', '...BBgBBBBB.....'],
+    pal: { h:'#6a5a4e', H:'#4a3a2e', S:SKIN, s:SKIN_D, D:'#3a2e26', W:'#fff', E:'#3a2414', B:'#3a2e26', g:'#8a8480' },
+    shirt: '#4a4a50', hi: '#5e5e66', pants: '#5a5a60', shoe: '#2a2a2a',
+    extra: g => { r(g, '#3a2e26', 6, 14, 5, 2); r(g, '#8a8480', 8, 15, 1, 1); r(g, '#e8dcc0', 5, 15, 1, 3); r(g, '#e8dcc0', 11, 15, 1, 3); r(g, '#fff', 5, 18, 7, 2); r(g, '#2a4fb0', 5, 18, 1, 2); r(g, '#141418', 7, 18, 4, 1); } },
 ];
+// ordine di arrivo sul palco (alterna maschi e femmine)
+const CREW_ORDER = ['ZOGLIO', 'SARA', 'SCANNA', 'GIOPD', 'ENZO', 'SAMMA', 'ALLE', 'LU', 'BOLDO', 'LIBRA', 'ALE', 'CRIM', 'BIANCA', 'RENNA'];
+CREW_DEF.sort((a, b) => CREW_ORDER.indexOf(a.name) - CREW_ORDER.indexOf(b.name));
+
 function crewFrame(d, f) {
   return mk(16, 26, g => {
     const sk = d.skin || SKIN, up = f === 'cheer';
@@ -1228,7 +1273,8 @@ function crewFrame(d, f) {
     legs(g, typeof f === 'number' ? f : 'idle', d.pants, d.shoe);
   });
 }
-const AMICI = CREW_DEF.map(d => d.name).filter(Boolean);
+// chi ha partecipato al regalo, nell'ordine dato (compare nei titoli di coda)
+const AMICI = ['ZOGLIO', 'SARA', 'SCANNA', 'GIOPD', 'ENZO', 'SAMMA', 'ALESSANDRO ALVISI THE DRIVER', 'LU', 'BOLDO', 'JAKO', 'LIBRA', 'ALE', 'CRIM', 'BIANCA', 'RENNA'];
 const F_HAIR = ['#2a1a10', '#5a3a22', '#8a6230', '#1c1c1c', '#b8864a', '#6b4426', '#3a2418'];
 const F_SKIN = [SKIN, '#e6a882', '#d89a70', '#f6c6a0'];
 const F_SHIRT = ['#2c5fd6', '#6cc45a', '#e8344e', '#f2c14e', '#7a1f3d', '#38d6d0', '#ff8a3d', '#4a4a58'];
@@ -1319,11 +1365,13 @@ function drawFinal() {
   if (F.crewIn) {
     const k = clamp(F.crewT / 2, 0, 1), walking = k < 1;
     CREW.forEach(c => {
-      const tx = Math.round(W * (.04 + .92 * (c.slot + .5) / c.n)) - 16, sx0 = c.fromLeft ? -40 : W + 8, x = Math.round(sx0 + (tx - sx0) * k);
+      const row = c.slot % 2, per = Math.ceil(c.n / 2), col = Math.floor(c.slot / 2), tx = Math.round(W * (.03 + .94 * (col + .25 + row * .5) / per)) - 16, sx0 = c.fromLeft ? -40 : W + 8, x = Math.round(sx0 + (tx - sx0) * k);
       const fr = walking ? Math.floor(now / 140 + c.ph) % 4 : (F.party ? (Math.floor(F.partyT * 132 / 60 + c.ph) % 2 ? 'cheer' : 'idle') : 'idle');
       const hop = F.party ? -Math.round(beat * 5) : 0;
-      drawSpr(c.frames[fr], x, GROUND - 62 + hop, 2, walking ? (c.fromLeft ? 1 : -1) : 1);
+      c.dx = x; c.dy = GROUND - 62 + hop - (c.slot % 2 ? 0 : 10); c.fr = fr; c.flip = walking ? (c.fromLeft ? 1 : -1) : 1;
     });
+    // prima la fila dietro (più in alto), poi quella davanti
+    [0, 1].forEach(rw => CREW.forEach(c => { if (c.slot % 2 === rw) drawSpr(c.frames[c.fr], c.dx, c.dy, 2, c.flip); }));
   }
   // la gotta che scappa
   if (F.t < 2.8) { const gy = GROUND - 20 - F.t * 40, wob = Math.sin(F.t * 8) * 4; ctx.globalAlpha = Math.max(0, 1 - F.t / 2.8); circ(ctx, jx + 10 + wob, gy, 9, '#e8344e'); circ(ctx, jx + 4 + wob, gy + 5, 6, '#c8203e'); r(ctx, '#ffd23f', jx + 6 + wob, gy - 3, 2, 2); r(ctx, '#ffd23f', jx + 12 + wob, gy - 3, 2, 2); r(ctx, C.ink, jx + 7 + wob, gy + 3, 5, 1); ctx.globalAlpha = 1; }
