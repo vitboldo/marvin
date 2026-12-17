@@ -322,8 +322,23 @@ const AUDIO = (() => {
     festa: { bpm: 132, drums: 1, bassEvery: 6, bassT: 'triangle', bassV: .2, bassD: 2.5, leadT: 'square', leadV: .05, leadD: .85, bass: [48, 48, 43, 43, 48, 48, 41, 43, 48], lead: BDAY.lead, lens: BDAY.lens },
   };
   let track = T.campetto;
-  api.setTrack = n => { track = T[n]; stepN = 0; nextT = ac ? ac.currentTime + .1 : 0; api.trackStart = nextT; api.track = n; };
-  api.bpm = n => T[n].bpm;
+  // canzone vera per la pista, opzionale: se il file musica/pista.m4a c'è la usa, altrimenti resta la base 8 bit
+  const SONG_FILE = { url: 'musica/pista.m4a', bpm: 87 };
+  let songData = null, songBuf = null, songSrc = null, songPending = false;
+  try { fetch(SONG_FILE.url).then(r => r.ok ? r.arrayBuffer() : null).then(b => { songData = b; decodeSong(); }).catch(() => {}); } catch (e) { /* niente canzone */ }
+  function decodeSong() {
+    if (!ac || !songData || songBuf) return;
+    const d = songData; songData = null;
+    try { const pr = ac.decodeAudioData(d, b => { songBuf = b; }, () => {}); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* formato non supportato */ }
+  }
+  const useSong = n => n === 'pista' && !!songBuf;
+  api.setTrack = n => {
+    if (songSrc) { try { songSrc.stop(); } catch (e) { /* già ferma */ } songSrc = null; }
+    track = useSong(n) ? { bpm: SONG_FILE.bpm, sample: true } : T[n]; songPending = !!track.sample;
+    stepN = 0; nextT = ac ? ac.currentTime + .1 : 0; api.trackStart = nextT; api.track = n;
+  };
+  api.bpm = n => useSong(n) ? SONG_FILE.bpm : T[n].bpm;
+  api.hasSong = () => !!songBuf;
   function tone(type, f, t, d, v) {
     const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
     g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d);
@@ -332,6 +347,10 @@ const AUDIO = (() => {
   function noise(t, d, v) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = noiseBuf; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(g); g.connect(master); s.start(t); s.stop(t + d); }
   function tick() {
     if (!ac || ac.state !== 'running' || !api.playing) return;
+    if (track.sample) {
+      if (songPending && songBuf) { const t0 = ac.currentTime + .1; songSrc = ac.createBufferSource(); songSrc.buffer = songBuf; songSrc.connect(master); songSrc.start(t0); api.trackStart = t0; songPending = false; }
+      return;
+    }
     const tr = track, sd = 60 / tr.bpm / 2, n = tr.lead.length, be = tr.bassEvery || 4;
     if (nextT < ac.currentTime) { const nn = ac.currentTime + .05; api.trackStart += nn - nextT; nextT = nn; }
     while (nextT < ac.currentTime + .25) {
@@ -356,6 +375,7 @@ const AUDIO = (() => {
         noiseBuf = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate); const dat = noiseBuf.getChannelData(0); for (let i = 0; i < dat.length; i++) dat[i] = Math.random() * 2 - 1;
         setInterval(tick, 80);
       }
+      decodeSong();
       if (ac.state !== 'running') {
         const sil = ac.createBufferSource(); sil.buffer = ac.createBuffer(1, 1, ac.sampleRate); sil.connect(ac.destination); sil.start(0);
         const pr = ac.resume(); if (pr && pr.catch) pr.catch(() => {});
@@ -1534,7 +1554,7 @@ const JUMP = { '#campetto': 0, '#podere': 1, '#provolone': 2, '#pista': 3, '#bos
 if (JUMP !== undefined) startLevel(JUMP);
 if (location.hash === '#finale') startFinal();
 window.claude?.hot?.snapshot?.(() => ({ cur }));
-window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, get CREW() { return CREW; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k), say };
+window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, get CREW() { return CREW; }, hasSong: () => AUDIO.hasSong(), get audioTrack() { return AUDIO.track; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k), say };
 requestAnimationFrame(frame);
 }
 </script>
