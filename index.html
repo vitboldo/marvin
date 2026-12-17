@@ -1534,7 +1534,7 @@ const JUMP = { '#campetto': 0, '#podere': 1, '#provolone': 2, '#pista': 3, '#bos
 if (JUMP !== undefined) startLevel(JUMP);
 if (location.hash === '#finale') startFinal();
 window.claude?.hot?.snapshot?.(() => ({ cur }));
-window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k), say };
+window.__marvin = { get state() { return state; }, get cur() { return cur; }, get W() { return W; }, get K() { return K; }, get PV() { return PV; }, get DS() { return DS; }, get B() { return B; }, get p() { return p; }, get F() { return F; }, get CREW() { return CREW; }, startLevel, beginPlay, startFinal, songT: () => PISTA.songT(), push: k => taps.push(k), say };
 requestAnimationFrame(frame);
 }
 </script>
